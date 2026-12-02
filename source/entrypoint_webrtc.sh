@@ -29,6 +29,17 @@ esac
 export HOMER_HOST HOMER_PORT HOMER_CAPTURE_ID HOMER_NODE_NAME
 export WEBRTC_RTP_IFACE
 
+# Redis auth for db_redis usrloc. Module only supports AUTH <password> (default user),
+# so URL is redis://:PASSWORD@host:6379/1 — not username ACL.
+# Password charset must not include @ : / # ! or spaces (Kamailio URL + substdef !).
+REDIS_PASSWORD="${REDIS_PASSWORD:-}"
+if [ -n "${REDIS_PASSWORD}" ]; then
+  REDIS_AUTH_PREFIX=":${REDIS_PASSWORD}@"
+else
+  REDIS_AUTH_PREFIX=""
+fi
+export REDIS_AUTH_PREFIX
+
 # ---------------------------------------------------------------------------
 # Generate /etc/kamailio/acd_allowlist.cfg from ACD_NET_ADDR
 # Comma-separated entries: ip, ip:port (port ignored), or CIDR (10.0.0.0/24).
